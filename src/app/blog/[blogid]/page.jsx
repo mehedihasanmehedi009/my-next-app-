@@ -1,4 +1,6 @@
- const blogs = [
+ import Link from "next/link";
+
+const blogs = [
   {
     id: 1,
     title: "Introduction to Next.js",
@@ -42,48 +44,130 @@
 ];
 
 const BlogDetail = async ({ params }) => {
-  // Get Dynamic ID
   const { blogid } = await params;
 
-  // Find Blog
-  const blog = blogs.find((item) => item.id === parseInt(blogid));
-  // Not Found
+  const blog = blogs.find(
+    (item) => item.id === Number(blogid)
+  );
+
   if (!blog) {
     return (
-      <h1 className="text-center text-3xl mt-10">
-        Blog Not Found!
-      </h1>
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-5">
+        <h1 className="text-4xl font-bold text-red-500">
+          404
+        </h1>
+        <p className="text-xl text-gray-600 mt-3">
+          Blog Not Found!
+        </p>
+
+        <Link
+          href="/blog"
+          className="mt-6 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+        >
+          ← Back to Blogs
+        </Link>
+      </div>
     );
   }
 
-  // Blog Details
   return (
-    <div className="max-w-4xl mx-auto px-5 py-10">
+    <div className="bg-gray-50 min-h-screen py-12 px-4">
 
-      <img
-        src={blog.image}
-        alt={blog.title}
-        className="w-full h-80 object-cover rounded-xl"
-      />
+      <div className="max-w-4xl mx-auto">
 
-      <h1 className="text-3xl font-bold mt-6">
-        {blog.title}
-      </h1>
+        {/* Back Button */}
+        <Link
+          href="/blog"
+          className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 mb-8 transition"
+        >
+          <span>←</span> Back to Blogs
+        </Link>
 
-      <p className="text-blue-600 mt-3">
-        {blog.category}
-      </p>
+        {/* Blog Card */}
+        <article className="bg-white rounded-2xl shadow-lg overflow-hidden">
 
-      <p className="text-gray-600 mt-5">
-        {blog.description}
-      </p>
+          {/* Image */}
+          <img
+            src={blog.image}
+            alt={blog.title}
+            className="w-full h-64 md:h-[420px] object-cover"
+          />
 
-      <div className="flex gap-5 mt-6 text-gray-500">
-        <p>Author: {blog.author}</p>
-        <p>Date: {blog.date}</p>
-        <p>{blog.readTime}</p>
+          <div className="p-6 md:p-10">
+
+            {/* Category */}
+            <span className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+              {blog.category}
+            </span>
+
+            {/* Title */}
+            <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mt-6 leading-tight">
+              {blog.title}
+            </h1>
+
+            {/* Author Information */}
+            <div className="flex flex-wrap items-center gap-5 mt-6 pb-6 border-b border-gray-200">
+
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                  {blog.author.charAt(0)}
+                </div>
+
+                <div>
+                  <p className="text-xs text-gray-500">
+                    Written by
+                  </p>
+                  <p className="font-semibold text-gray-800">
+                    {blog.author}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs text-gray-500">
+                  Published
+                </p>
+                <p className="font-semibold text-gray-800">
+                  {blog.date}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs text-gray-500">
+                  Reading Time
+                </p>
+                <p className="font-semibold text-gray-800">
+                  {blog.readTime}
+                </p>
+              </div>
+
+            </div>
+
+            {/* Description */}
+            <div className="mt-8">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                About This Article
+              </h2>
+
+              <p className="text-gray-600 text-lg leading-8">
+                {blog.description}
+              </p>
+            </div>
+
+            {/* Bottom Button */}
+            <div className="mt-10 pt-6 border-t border-gray-200">
+              <Link
+                href="/blog"
+                className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-lg font-semibold transition shadow-md"
+              >
+                ← Back to All Blogs
+              </Link>
+            </div>
+
+          </div>
+        </article>
+
       </div>
-
     </div>
   );
 };
