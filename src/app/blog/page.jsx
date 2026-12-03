@@ -1,4 +1,6 @@
- const AboutBlog = () => {
+ import Link from "next/link";
+
+const AboutBlog = () => {
   const blogs = [
     {
       id: 1,
@@ -44,11 +46,19 @@
 
   return (
     <div className="max-w-7xl mx-auto px-5 py-10">
-      <h1 className="text-3xl font-bold mb-8">About Blog</h1>
+
+      <h1 className="text-3xl font-bold mb-8">
+        About Blog
+      </h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
         {blogs.map((blog) => (
-          <div key={blog.id} className="border rounded-xl overflow-hidden shadow-md">
+          <div
+            key={blog.id}
+            className="border rounded-xl overflow-hidden shadow-md"
+          >
+
             <img
               src={blog.image}
               alt={blog.title}
@@ -56,6 +66,7 @@
             />
 
             <div className="p-5">
+
               <span className="text-sm text-blue-600 font-semibold">
                 {blog.category}
               </span>
@@ -76,9 +87,18 @@
               <p className="text-sm text-gray-400 mt-3">
                 {blog.date}
               </p>
+
+              <Link
+                href={`/blog/${blog.id}`}
+                className="block text-center mt-5 w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg"
+              >
+                View Details
+              </Link>
+
             </div>
           </div>
         ))}
+
       </div>
     </div>
   );
