@@ -7,6 +7,7 @@ const Nevbar = () => {
       <li><Link className="text-gray-800 hover:text-blue-600" href="/">Home</Link></li>
       <li><Link className="text-gray-800 hover:text-blue-600" href="/contact">Contact</Link></li>
       <li><Link className="text-gray-800 hover:text-blue-600" href="/blog">Blog</Link></li>
+      <li><Link className="text-gray-800 hover:text-blue-600" href="/dashborad">Dashboard</Link></li>
     </>
   )
 
